@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dd7nhmw33ykgy"]
+
+[ext_resource type="Script" path="res://game_over.gd" id="1_a1htc"]
+[ext_resource type="Texture2D" uid="uid://88olsntxo5h1" path="res://menu_background.jpg" id="2_eksk4"]
+
+[node name="GameOver" type="Node2D" unique_id=1592245300]
+script = ExtResource("1_a1htc")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=869716207]
+
+[node name="Background" type="TextureRect" parent="UI" unique_id=1370814032]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_eksk4")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="UI" unique_id=1827866070]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="VBox" type="VBoxContainer" parent="UI" unique_id=849208589]
+offset_left = 326.0
+offset_top = 124.0
+offset_right = 826.0
+offset_bottom = 524.0
+theme_override_constants/separation = 18
+
+[node name="LabelGameOver" type="Label" parent="UI/VBox" unique_id=1857979584]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.05, 0.05, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 36
+text = "🔥  GAME OVER  🔥"
+horizontal_alignment = 1
+
+[node name="LabelRecorde" type="Label" parent="UI/VBox" unique_id=2136978674]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.1, 1)
+theme_override_font_sizes/font_size = 22
+text = "🏆  Recorde: 0 pontos"
+horizontal_alignment = 1
+
+[node name="LabelPontuacao" type="Label" parent="UI/VBox" unique_id=2045600374]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+text = "Sua pontuacao: 0"
+horizontal_alignment = 1
+
+[node name="Separador1" type="HSeparator" parent="UI/VBox" unique_id=624281462]
+layout_mode = 2
+
+[node name="LabelFrase" type="Label" parent="UI/VBox" unique_id=1049868749]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+text = "\"Se as pessoas nao jogassem cigarros na mata,
+ajudaria muito no meu trabalho.\"
+— Bombeiro Florestal"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Separador2" type="HSeparator" parent="UI/VBox" unique_id=1469489821]
+layout_mode = 2
+
+[node name="BtnMenu" type="Button" parent="UI/VBox" unique_id=1979917367]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+text = "←  Voltar ao Menu"
+
+[connection signal="pressed" from="UI/VBox/BtnMenu" to="." method="_on_btn_menu_pressed"]

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bgnk6i1xafnuy"]
+
+[ext_resource type="Script" uid="uid://duem28i820q3q" path="res://fogo.gd" id="1_65ujd"]
+[ext_resource type="SpriteFrames" uid="uid://bws8jj3c8y6wl" path="res://fogo_frames.tres" id="2_u3msm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u3msm"]
+size = Vector2(28, 44)
+
+[node name="Fogo" type="Area2D" unique_id=818743114]
+script = ExtResource("1_65ujd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1211854656]
+sprite_frames = ExtResource("2_u3msm")
+animation = &"queimando"
+autoplay = "queimando"
+frame_progress = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=61154497]
+shape = SubResource("RectangleShape2D_u3msm")
+
+[node name="LifeTimer" type="Timer" parent="." unique_id=1823252063]
+wait_time = 1.1969999999999998
+one_shot = true
