@@ -1,4 +1,4 @@
-# Documento de Design de Jogo (GDD) - Combate a Incêndios
+# Documento de Design de Jogo (GDD) - SMOKE AHEAD
 
 ## 1. Visão Geral
 * **Gênero:** Arcade / Casual (Estilo "Whack-a-Mole" / Bate-Toupeira)
@@ -16,7 +16,7 @@
 
 ## 3. Telas e Fluxo (UI/UX)
 1. **Tela Inicial (Menu Principal)**
-   * Nome do jogo (ex: Guardião da Floresta, etc.).
+   * Nome do jogo SMOKE AHEAD 
    * Botão **"Iniciar"**.
 2. **Tela de Seleção de Dificuldade**
    * Botões: **Fácil**, **Médio** e **Difícil**.
