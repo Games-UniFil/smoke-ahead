@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cslswfo2o7igt" path="res://jogo.gd" id="1_jogo"]
 [ext_resource type="Texture2D" uid="uid://bvjpbnulw5f3d" path="res://FlorestaAssets/forest-palette01-day.png" id="2_forest"]
+[ext_resource type="Texture2D" uid="uid://dq78heartpix01" path="res://HUDAssets/heart_pixel.png" id="3_n17d0"]
+[ext_resource type="FontFile" uid="uid://b3hkyb0slt0h6" path="res://HUDAssets/PressStart2P-Regular.ttf" id="4_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.1, 0.08, 0.06, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.48, 0.16, 1)
+anti_aliasing = false
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oaxax"]
 texture = ExtResource("2_forest")
@@ -509,29 +520,88 @@ wait_time = 2.5
 [node name="HUD" type="CanvasLayer" parent="." unique_id=100000007]
 layer = 10
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=100000008]
+[node name="HUDContainer" type="MarginContainer" parent="HUD" unique_id=1328548717]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 50.0
+offset_bottom = 56.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 16
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer" unique_id=100000009]
+[node name="Layout" type="HBoxContainer" parent="HUD/HUDContainer" unique_id=1617970961]
 layout_mode = 2
-theme_override_constants/separation = 0
+mouse_filter = 2
 
-[node name="LabelVidas" type="Label" parent="HUD/MarginContainer/HBoxContainer" unique_id=100000010]
+[node name="PainelVidas" type="PanelContainer" parent="HUD/HUDContainer/Layout" unique_id=987111222]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "♥ ♥ ♥"
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
 
-[node name="Spacer" type="Control" parent="HUD/MarginContainer/HBoxContainer" unique_id=100000011]
+[node name="MarginVidas" type="MarginContainer" parent="HUD/HUDContainer/Layout/PainelVidas" unique_id=987111223]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Coracoes" type="HBoxContainer" parent="HUD/HUDContainer/Layout/PainelVidas/MarginVidas" unique_id=111311767]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Coracao1" type="TextureRect" parent="HUD/HUDContainer/Layout/PainelVidas/MarginVidas/Coracoes" unique_id=734062316]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_n17d0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coracao2" type="TextureRect" parent="HUD/HUDContainer/Layout/PainelVidas/MarginVidas/Coracoes" unique_id=1872811374]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_n17d0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coracao3" type="TextureRect" parent="HUD/HUDContainer/Layout/PainelVidas/MarginVidas/Coracoes" unique_id=1499054896]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_n17d0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="HUD/HUDContainer/Layout" unique_id=71714212]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 
-[node name="LabelPontos" type="Label" parent="HUD/MarginContainer/HBoxContainer" unique_id=100000012]
+[node name="PainelPontos" type="PanelContainer" parent="HUD/HUDContainer/Layout" unique_id=987111224]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Pontos: 0"
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="MarginPontos" type="MarginContainer" parent="HUD/HUDContainer/Layout/PainelPontos" unique_id=987111225]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="LabelPontos" type="Label" parent="HUD/HUDContainer/Layout/PainelPontos/MarginPontos" unique_id=1152213771]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+text = "PONTOS: 0"
+vertical_alignment = 1

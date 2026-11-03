@@ -20,9 +20,9 @@ func _ready() -> void:
 	_global.atualizar_recorde()
 
 	# Preenche os textos na UI
-	$UI/VBox/LabelRecorde.text    = "🏆  Recorde: %d pontos" % _global.recorde
-	$UI/VBox/LabelPontuacao.text  = "Sua pontuação: %d" % _global.pontos
-	$UI/VBox/LabelFrase.text      = FRASES_CONSCIENTIZACAO[randi() % FRASES_CONSCIENTIZACAO.size()]
+	$UI/Center/Painel/Margin/VBox/HBoxScores/LabelRecorde.text   = "RECORDE: %d" % _global.recorde
+	$UI/Center/Painel/Margin/VBox/HBoxScores/LabelPontuacao.text = "PONTOS: %d" % _global.pontos
+	$UI/Center/Painel/Margin/VBox/PainelFrase/MarginFrase/LabelFrase.text = FRASES_CONSCIENTIZACAO[randi() % FRASES_CONSCIENTIZACAO.size()]
 
 
 func _on_btn_menu_pressed() -> void:

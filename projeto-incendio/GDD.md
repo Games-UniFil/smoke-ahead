@@ -9,10 +9,11 @@
 ## 2. Mecânicas de Jogo (Core Gameplay)
 * **Ações do Jogador:** Ponto e clique. Um clique com o botão esquerdo do mouse sobre um incêndio o extingue imediatamente.
 * **Comportamento do Fogo:** Os focos de incêndio surgem em pontos pré-determinados (ou aleatórios) no cenário. Eles permanecem na tela por um curto período.
-* **Sistema de Dificuldade:** A dificuldade escolhida altera o `Wait Time` (tempo de espera) de surgimento de novos incêndios e, opcionalmente, o tempo limite que eles ficam na tela.
+* **Sistema de Dificuldade:** A dificuldade escolhida altera o `Wait Time` (tempo de espera) de surgimento de novos incêndios e o tempo limite que eles ficam na tela.
   * **Fácil:** Os incêndios aparecem devagar e o jogador tem bastante tempo para reagir.
   * **Médio:** Ritmo moderado, exigindo um pouco mais de atenção.
-  * **Difícil:** Os incêndios surgem muito rápido, testando os reflexos do jogador.
+  * **Difícil:** Os incêndios surgem muito rápido (2 por vez), testando os reflexos do jogador.
+  * **Insano:** Mesma frequência e quantidade do Difícil, porém o tempo de vida do fogo na tela é reduzido pela metade.
 
 ## 3. Telas e Fluxo (UI/UX)
 1. **Tela Inicial (Menu Principal)**

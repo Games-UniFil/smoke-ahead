@@ -1,13 +1,17 @@
 extends Node2D
 
 const FogoScene = preload("res://Fogo.tscn")
+const TEX_HEART_FULL = preload("res://HUDAssets/heart_pixel.png")
+const TEX_HEART_EMPTY = preload("res://HUDAssets/heart_empty.png")
+const FONT_PIXEL = preload("res://HUDAssets/PressStart2P-Regular.ttf")
 
 # Margens de segurança para o spawn (pixels desde a borda)
 const SPAWN_MARGIN := 48
 
 @onready var spawn_timer: Timer = $SpawnTimer
-@onready var label_pontos: Label = $HUD/MarginContainer/HBoxContainer/LabelPontos
-@onready var label_vidas: Label = $HUD/MarginContainer/HBoxContainer/LabelVidas
+# Referências à HUD pixel art
+@onready var hud_pontos: Label = $HUD/HUDContainer/Layout/PainelPontos/MarginPontos/LabelPontos
+@onready var hud_coracoes: HBoxContainer = $HUD/HUDContainer/Layout/PainelVidas/MarginVidas/Coracoes
 
 # Referência ao autoload — acessado via get_node para evitar erro de análise estática
 var _global: Node
@@ -34,7 +38,7 @@ func _on_spawn_timer_timeout() -> void:
 
 
 func _spawnar_fogo() -> void:
-	var fogo = FogoScene.instantiate()
+	var fogo: Area2D = FogoScene.instantiate() as Area2D
 
 	# Define o tempo de vida ANTES de add_child()
 	fogo.life_time = _global.get_fire_lifetime()
@@ -56,21 +60,59 @@ func _spawnar_fogo() -> void:
 func _on_fogo_apagado() -> void:
 	_global.pontos += 1
 	_atualizar_hud()
+	_animar_ponto_ganho()
+	# Efeito sonoro de ponto ganho
+	get_node("/root/AudioManager").play_sfx_ponto()
+
+
+func _animar_ponto_ganho() -> void:
+	# Efeito de pop/pulso no contador
+	hud_pontos.pivot_offset = hud_pontos.size / 2.0
+	var tween_pop := create_tween()
+	tween_pop.tween_property(hud_pontos, "scale", Vector2(1.2, 1.2), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween_pop.tween_property(hud_pontos, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	# Indicador flutuante "+1"
+	var plus_one := Label.new()
+	plus_one.text = "+1"
+	plus_one.add_theme_font_override("font", FONT_PIXEL)
+	plus_one.add_theme_font_size_override("font_size", 14)
+	plus_one.add_theme_color_override("font_color", Color(0.35, 1.0, 0.45, 1.0))
+	plus_one.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 1.0))
+	plus_one.add_theme_constant_override("shadow_offset_x", 2)
+	plus_one.add_theme_constant_override("shadow_offset_y", 2)
+	plus_one.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	$HUD.add_child(plus_one)
+
+	var start_pos := hud_pontos.global_position + Vector2(randf_range(10.0, 40.0), 24.0)
+	plus_one.global_position = start_pos
+
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(plus_one, "position:y", start_pos.y - 28.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(plus_one, "modulate:a", 0.0, 0.55).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(plus_one.queue_free)
 
 
 func _on_fogo_nao_apagado() -> void:
 	_global.vidas -= 1
 	_atualizar_hud()
+	# Efeito sonoro de vida perdida
+	get_node("/root/AudioManager").play_sfx_vida_perdida()
 	if _global.vidas <= 0:
 		_game_over()
 
 
 func _atualizar_hud() -> void:
-	label_pontos.text = "Pontos: %d" % _global.pontos
-	var coracao_str := ""
-	for i in range(_global.vidas):
-		coracao_str += "♥ "
-	label_vidas.text = coracao_str.strip_edges() if coracao_str != "" else "Sem vidas"
+	# Atualiza label de pontuação
+	hud_pontos.text = "PONTOS: %d" % _global.pontos
+
+	# Atualiza corações (cheio vs vazio)
+	var coracoes: Array[Node] = hud_coracoes.get_children()
+	for i in range(coracoes.size()):
+		if coracoes[i] is TextureRect:
+			coracoes[i].texture = TEX_HEART_FULL if i < _global.vidas else TEX_HEART_EMPTY
 
 
 func _game_over() -> void:
